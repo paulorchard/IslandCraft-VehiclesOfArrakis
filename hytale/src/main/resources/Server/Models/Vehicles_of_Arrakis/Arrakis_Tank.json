@@ -103,7 +103,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 3.73,
+          "Speed": 4.85,
           "BlendingDuration": 0.2
         }
       ]
@@ -112,7 +112,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 3.73,
+          "Speed": 4.85,
           "BlendingDuration": 0.2
         }
       ]
@@ -121,7 +121,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 3.73,
+          "Speed": 4.85,
           "BlendingDuration": 0.2
         }
       ]
@@ -130,7 +130,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 3.73,
+          "Speed": 4.85,
           "BlendingDuration": 0.2
         }
       ]
@@ -139,7 +139,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -148,7 +148,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -157,7 +157,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -166,7 +166,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -175,7 +175,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -184,7 +184,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -193,7 +193,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
-          "Speed": 9.33,
+          "Speed": 12.12,
           "BlendingDuration": 0.2
         }
       ]
@@ -220,7 +220,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Reverse.blockyanim",
-          "Speed": 4.66,
+          "Speed": 6.06,
           "BlendingDuration": 0.2
         }
       ]
@@ -229,7 +229,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Reverse.blockyanim",
-          "Speed": 4.66,
+          "Speed": 6.06,
           "BlendingDuration": 0.2
         }
       ]
@@ -238,7 +238,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Reverse.blockyanim",
-          "Speed": 4.66,
+          "Speed": 6.06,
           "BlendingDuration": 0.2
         }
       ]
@@ -247,7 +247,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Reverse.blockyanim",
-          "Speed": 4.66,
+          "Speed": 6.06,
           "BlendingDuration": 0.2
         }
       ]
@@ -256,7 +256,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Tank/Reverse.blockyanim",
-          "Speed": 4.66,
+          "Speed": 6.06,
           "BlendingDuration": 0.2
         }
       ]

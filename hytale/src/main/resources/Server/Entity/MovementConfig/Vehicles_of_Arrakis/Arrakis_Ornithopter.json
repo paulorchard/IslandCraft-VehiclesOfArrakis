@@ -1,7 +1,7 @@
 {
   "Parent": "Mount",
-  "BaseSpeed": 7,
-  "ForwardSprintSpeedMultiplier": 1.3,
+  "BaseSpeed": 9.1,
+  "ForwardSprintSpeedMultiplier": 1,
   "JumpForce": 12,
   "FallEffectDuration": 0,
   "FallMomentumLoss": 0,

@@ -4,6 +4,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -24,6 +25,9 @@ public class VehiclesOfArrakisPlugin extends JavaPlugin {
             "Arrakis_Tank", new VehicleSpec(14f, 3.2, -3.2, 2.25, false),
             "Arrakis_Ornithopter", new VehicleSpec(13f, 2.5, -2.5, 1.5, true));
 
+    /** A driving vehicle breaks the blocks whose id starts with one of these: small plants and rubble. */
+    static final List<String> BREAKABLE = List.of("Rubble_", "Plant_Grass", "Plant_Bush", "Plant_Bramble", "Plant_Fern", "Plant_Flower");
+
     public VehiclesOfArrakisPlugin(JavaPluginInit init) {
         super(init);
     }
@@ -33,7 +37,9 @@ public class VehiclesOfArrakisPlugin extends JavaPlugin {
         VehicleCameraSystem camera = new VehicleCameraSystem(VEHICLES.entrySet().stream()
                 .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, e -> e.getValue().camera())));
         getEntityStoreRegistry().registerSystem(camera);
-        getEntityStoreRegistry().registerSystem(new VehicleGroundSystem(VEHICLES));
+        VehicleGroundSystem ground = new VehicleGroundSystem(VEHICLES, BREAKABLE);
+        getEntityStoreRegistry().registerSystem(ground);
+        getCommandRegistry().registerCommand(new VehicleFlyCommand(ground));
         getEventRegistry().register(PlayerDisconnectEvent.class, event -> camera.forget(event.getPlayerRef()));
         getCommandRegistry().registerCommand(new VehicleCameraCommand(camera));
     }

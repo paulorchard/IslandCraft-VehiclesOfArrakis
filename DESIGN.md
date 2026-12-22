@@ -35,14 +35,14 @@ Links are optional: the mod must still work on its own.
 
 Gameplay numbers in game-neutral units (blocks, seconds, points). Both editions use them unless a decision says otherwise.
 
-First values, to be tuned in play (D-003, D-004):
+First values, to be tuned in play (D-003, D-004). Vehicles have no sprint (D-009), and a driving vehicle breaks the small plants and rubble it runs into (D-008):
 
-| Vehicle | Speed (blocks a second) | Sprint | Health (points) | Hitbox (wide x high, blocks) | Camera behind the rider (blocks) |
-|---|---|---|---|---|---|
-| Trike | 15 | x1.5 | 80 | 2 x 2.4 | 9 |
-| Quadcar | 12 | x1.4 | 140 | 2.6 x 2.8 | 10 |
-| Tank | 6 | x1.3 | 400 | 3.4 x 3.6 | 14 |
-| Ornithopter | 7 on the ground, 24 flying | x1.3 | 120 | 2.6 x 3 | 13 |
+| Vehicle | Speed (blocks a second) | Health (points) | Hitbox (wide x high, blocks) | Camera behind the rider (blocks) |
+|---|---|---|---|---|
+| Trike | 22.5 | 80 | 2 x 2.4 | 9 |
+| Quadcar | 16.8 | 140 | 2.6 x 2.8 | 10 |
+| Tank | 7.8 | 400 | 3.4 x 3.6 | 14 |
+| Ornithopter | 9.1 on the ground, 24 flying | 120 | 2.6 x 3 | 13 |
 
 The game's own boats and minecarts: camera 6 blocks behind the rider.
 

@@ -6,20 +6,47 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 
 | # | Decision | Minecraft | Hytale |
 |---|---|---|---|
-| D-007 | The ornithopter takes off when the rider jumps, and lands by itself at the ground | todo | done, not yet checked in game |
-| D-006 | The tank's tracks run round with the distance driven | todo | done, not yet checked in game |
-| D-005 | A vehicle leans to the ground under its wheels instead of standing upright on one block | todo | done, not yet checked in game |
+| D-010 | Three ways to keep the ornithopter in the air, to try in game | todo | done, not yet checked in game |
+| D-009 | Vehicles have no sprint; they drive at what was their sprint speed | todo | done, not yet checked in game |
+| D-008 | A driving vehicle breaks the small plants and rubble it runs into | todo | done, not yet checked in game |
+| D-007 | The ornithopter takes off when the rider jumps, and lands by itself at the ground | todo | 0.2.0 did not fly in game; see D-010 |
+| D-006 | The tank's tracks run round with the distance driven | todo | done, checked in game by the owner |
+| D-005 | A vehicle leans to the ground under its wheels instead of standing upright on one block | todo | done, checked in game by the owner |
 | D-004 | The camera is held in third person while riding any vehicle, and given back afterwards | todo | done, not yet checked in game |
 | D-003 | Four first vehicles: trike, quadcar, tank and a flying ornithopter, with first speeds, health and sizes | todo | done, not yet checked in game |
 | D-002 | A vehicle is an item that places it; using it gets the player in, the way the game's own mounts work | todo | done, not yet checked in game |
 | D-001 | Start both editions fresh | todo | todo |
+
+## D-010: Three ways to stay in the air, to try in game (2026-12-22)
+
+- **Decision:** a jump still takes the ornithopter off (D-007). How it then stays up is not settled: the edition offers three ways and the owner tries them in game. The one that works stays and the others are removed. A short message tells the rider when it takes off and lands, while this is being tried.
+- **Why:** the owner, on 0.2.0: "flying is not working at all sadly, the jump gives it a little hop and that is all."
+- **Minecraft:** not needed; the ridden entity is moved by the mod's own code. Status: todo (nothing to do until the Hytale way is chosen).
+- **Hytale:** `/vehiclefly state|forced|lift`, applied at the next take-off. `state` tells the rider's client it is flying (the 0.2.0 way). `forced` (the default) also sets the rider's fly mode to forced. `lift` does not use the game's flying: the server pushes the rider's client up or down to follow where the rider looks, level when looking ahead. Status: done in 0.3.0, not checked in game.
+- **From:** owner, 2026-12-22.
+
+## D-009: No sprint (2026-12-22)
+
+- **Decision:** vehicles have one driving speed, which is what their sprint speed was: trike 22.5, quadcar 16.8, tank 7.8, ornithopter on the ground 9.1 blocks a second. The sprint key does nothing and uses no stamina.
+- **Why:** the owner: "Pressing shift makes the vehicles move faster but uses the sprint bar we should disable that completely BUT I like the speed they travel at when sprinting".
+- **Minecraft:** one speed per vehicle; no sprint. Status: todo.
+- **Hytale:** the sprint multiplier is 1 and the base speed is raised. The server also takes "sprinting" out of a rider's movement states and puts back any stamina lost while riding. Status: done in 0.3.0, not checked in game.
+- **From:** owner, 2026-12-22.
+
+## D-008: Vehicles break small things in the way (2026-12-22)
+
+- **Decision:** a vehicle that is driving breaks the small plants (grass, ferns, flowers, bushes, brambles) and rubble under it and just ahead. They break as if they had lost their support, so they drop what they would then. A parked vehicle breaks nothing.
+- **Why:** the owner: "grass and rubble break when driven on as the rubble actually interacts with the vehicles". Rubble is a solid block, so a vehicle climbed it.
+- **Minecraft:** the same, for the matching plants and any small decoration blocks. Status: todo.
+- **Hytale:** by block id prefix (`Rubble_`, `Plant_Grass`, `Plant_Bush`, `Plant_Bramble`, `Plant_Fern`, `Plant_Flower`), in `VehicleGroundSystem`. Status: done in 0.3.0, not checked in game.
+- **From:** owner, 2026-12-22.
 
 ## D-007: Jump to take off (2026-12-22)
 
 - **Decision:** on the ornithopter, jumping starts flight. Once flying it is steered with the game's own flying controls. It stops flying by itself when it is back within about half a block of solid ground and the rider is not climbing. A rider who gets off, or whose ornithopter is destroyed, stops flying.
 - **Why:** the owner: "it flaps with jump but doesn't leave the ground". Allowing flight was not enough, since nothing in Adventure mode switches it on.
 - **Minecraft:** the jump key starts flight for the ridden entity; landing the same way. Status: todo.
-- **Hytale:** the server watches the ridden vehicle's movement states and sends the rider the game's "flying" state. Status: done in 0.2.0, not checked in game. Not known yet: which key brings it down while riding.
+- **Hytale:** the server watches the ridden vehicle's movement states and sends the rider the game's "flying" state. Status: 0.2.0 did not fly in game (a small hop only); see D-010.
 - **From:** owner, 2026-12-22.
 
 ## D-006: Tank tracks move (2026-12-22)

@@ -2,6 +2,16 @@
 
 Newest first. One section per edition and version; each deployed version has a git tag (`hytale-vX.Y.Z`, `mc-vX.Y.Z`). Decision ids refer to `DECISIONS.md`.
 
+## Hytale 0.3.0 (2026-12-22)
+
+- Flight did not work in 0.2.0 (a small hop only). There are now three ways to keep the ornithopter up, chosen with `/vehiclefly state|forced|lift`; the default is `forced`. A message shows on take-off and landing (D-010).
+- A driving vehicle breaks the small plants and rubble it runs into (D-008).
+- No sprint: each vehicle drives at what was its sprint speed, and riding uses no stamina (D-009).
+- Checked in game by the owner on 0.2.0: the lean and the tank's tracks.
+- Checked headless: all four load, spawn and stand; no asset warnings.
+
+Not yet checked in game: flight, block breaking, the sprint change.
+
 ## Hytale 0.2.0 (2026-12-22)
 
 - Vehicles lean to the ground under their wheels, parked or ridden, instead of standing upright on one block (D-005).

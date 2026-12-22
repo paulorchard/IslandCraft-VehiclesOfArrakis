@@ -79,7 +79,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 1.02,
+          "Speed": 1.53,
           "BlendingDuration": 0.2
         }
       ]
@@ -88,7 +88,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 1.02,
+          "Speed": 1.53,
           "BlendingDuration": 0.2
         }
       ]
@@ -97,7 +97,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 1.02,
+          "Speed": 1.53,
           "BlendingDuration": 0.2
         }
       ]
@@ -106,7 +106,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 1.02,
+          "Speed": 1.53,
           "BlendingDuration": 0.2
         }
       ]
@@ -115,7 +115,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -124,7 +124,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -133,7 +133,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -142,7 +142,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -151,7 +151,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -160,7 +160,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -169,7 +169,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
-          "Speed": 2.55,
+          "Speed": 3.82,
           "BlendingDuration": 0.2
         }
       ]
@@ -196,7 +196,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
-          "Speed": 1.27,
+          "Speed": 1.91,
           "BlendingDuration": 0.2
         }
       ]
@@ -205,7 +205,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
-          "Speed": 1.27,
+          "Speed": 1.91,
           "BlendingDuration": 0.2
         }
       ]
@@ -214,7 +214,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
-          "Speed": 1.27,
+          "Speed": 1.91,
           "BlendingDuration": 0.2
         }
       ]
@@ -223,7 +223,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
-          "Speed": 1.27,
+          "Speed": 1.91,
           "BlendingDuration": 0.2
         }
       ]
@@ -232,7 +232,7 @@
       "Animations": [
         {
           "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
-          "Speed": 1.27,
+          "Speed": 1.91,
           "BlendingDuration": 0.2
         }
       ]

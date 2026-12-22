@@ -9,20 +9,32 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.protocol.BlockMaterial;
+import com.hypixel.hytale.protocol.ChangeVelocityType;
+import com.hypixel.hytale.protocol.FlyMode;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.protocol.SavedMovementStates;
+import com.hypixel.hytale.protocol.packets.entities.ChangeVelocity;
 import com.hypixel.hytale.protocol.packets.player.SetMovementStates;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
+import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
+import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
+import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
+import com.hypixel.hytale.server.core.modules.interaction.BlockHarvestUtils;
 import com.hypixel.hytale.server.core.modules.physics.util.PhysicsMath;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.accessor.SectionReader;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
+import org.joml.Vector3i;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -35,8 +47,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * Tilt-Roll) and one pose animation for each step of each (written by the exporter); this picks the nearest pose of
  * each kind, and the client blends from one to the next.
  *
- * <p><b>Flight.</b> The rider's client flies the vehicle, with the game's own flying. The server only switches it on
- * when the rider jumps, and off when the vehicle is back down at the ground.
+ * <p><b>Flight.</b> A jump takes a flying vehicle off. How it then stays up is being tried out in game, so there are
+ * three ways, chosen with {@code /vehiclefly}: see {@link FlightMode}.
+ *
+ * <p><b>Small things in the way.</b> A vehicle that drives breaks the plants and rubble it runs into, as the game
+ * breaks a block that loses its support (so they drop what they would then).
+ *
+ * <p><b>No sprint.</b> A rider's sprint is cancelled, so that it does not use up their stamina.
  */
 final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
 
@@ -51,13 +68,36 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
     private static final float RESEND_SECONDS = 2f;
     /** A flier this close above solid ground lands. */
     private static final double LANDING_HEIGHT = 0.6;
+    /** In {@link FlightMode#LIFT}: blocks a second up or down when the rider looks straight up or down. */
+    private static final float CLIMB_SPEED = 14f;
+
+    /** How a flying vehicle is kept in the air once a jump has taken it off. */
+    enum FlightMode {
+        /** The rider's client is told it is flying, as when a Creative player starts to fly. */
+        STATE,
+        /** As STATE, and the rider's movement settings say that flying is forced rather than allowed. */
+        FORCED,
+        /** The game's flying is not used: the server pushes the vehicle up or down to follow where the rider looks. */
+        LIFT
+    }
 
     private final Map<String, VehicleSpec> specs;
+    private final List<String> breakable;
     private final Map<Ref<EntityStore>, State> states = new ConcurrentHashMap<>();
+    private volatile FlightMode flightMode = FlightMode.FORCED;
     private float sinceSweep;
 
-    VehicleGroundSystem(Map<String, VehicleSpec> specs) {
+    /**
+     * @param specs     the NPC roles that are vehicles
+     * @param breakable a driving vehicle breaks the blocks whose id starts with one of these
+     */
+    VehicleGroundSystem(Map<String, VehicleSpec> specs, List<String> breakable) {
         this.specs = specs;
+        this.breakable = breakable;
+    }
+
+    void setFlightMode(FlightMode mode) {
+        flightMode = mode;
     }
 
     private static final class State {
@@ -65,8 +105,11 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
         int pitchPose = -1, rollPose = -1, liftPose = -1;
         float sinceSent;
         PlayerRef rider;
-        boolean flyingByUs;
-        float flightWait;
+        boolean airborne;
+        FlightMode airborneBy;
+        float flightWait, climb, push;
+        double lastX = Double.NaN, lastY, lastZ;
+        float stamina = Float.NaN;
     }
 
     @Override
@@ -84,7 +127,7 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
                 if (e.getKey().isValid()) {
                     return false;
                 }
-                stopFlying(e.getValue());
+                stopFlying(e.getValue(), null);
                 return true;
             });
         }
@@ -108,45 +151,158 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
         Vector3d at = transform.getPosition();
         SectionReader blocks = new SectionReader(store.getExternalData().getWorld().getChunkStore());
 
+        PlayerRef rider = mount == null ? null : mount.getOwnerPlayerRef();
+        Ref<EntityStore> riderRef = rider == null || !rider.isValid() ? null : rider.getReference();
+        boolean first = Double.isNaN(state.lastX);
+        double moved = first ? 0 : Math.hypot(at.x - state.lastX, at.z - state.lastZ);
+        float climb = first || dt <= 0f ? 0f : (float) ((at.y - state.lastY) / dt);
+        state.climb += (climb - state.climb) * 0.5f;
+        state.lastX = at.x;
+        state.lastY = at.y;
+        state.lastZ = at.z;
+
         if (spec.flies()) {
-            fly(state, mount == null ? null : mount.getOwnerPlayerRef(), now, blocks, at, dt);
+            fly(state, rider, riderRef, now, blocks, at, dt, store);
         }
         lean(state, spec, ref, transform, now, blocks, at, dt, commands);
+        if (moved > 0.01 && moved < 8) { // driving, not carried to another place
+            clear(spec, transform, blocks, at, store, commands);
+        }
+        if (riderRef != null) {
+            noSprint(state, riderRef, store);
+        }
+    }
+
+    // ---- no sprint
+
+    /** Sprinting costs stamina on the server by the rider's own movement states, so it is taken out of them and the stamina put back. */
+    private static void noSprint(State state, Ref<EntityStore> riderRef, Store<EntityStore> store) {
+        MovementStatesComponent moving = store.getComponent(riderRef, MovementStatesComponent.getComponentType());
+        EntityStatMap stats = store.getComponent(riderRef, EntityStatMap.getComponentType());
+        EntityStatValue stamina = stats == null ? null : stats.get(DefaultEntityStatTypes.getStamina());
+        boolean sprinting = moving != null && moving.getMovementStates() != null && moving.getMovementStates().sprinting;
+        if (sprinting) {
+            moving.getMovementStates().sprinting = false;
+            if (stamina != null && !Float.isNaN(state.stamina) && stamina.get() < state.stamina) {
+                stats.setStatValue(DefaultEntityStatTypes.getStamina(), state.stamina);
+            }
+        } else if (stamina != null) {
+            state.stamina = stamina.get();
+        }
+    }
+
+    // ---- small things in the way
+
+    /** Breaks the plants and rubble under and just ahead of a driving vehicle. */
+    private void clear(VehicleSpec spec, TransformComponent transform, SectionReader blocks, Vector3d at, Store<EntityStore> store, CommandBuffer<EntityStore> commands) {
+        float yaw = transform.getRotation().yaw();
+        double reach = spec.half() + 0.75, cx = at.x + PhysicsMath.headingX(yaw) * 0.75, cz = at.z + PhysicsMath.headingZ(yaw) * 0.75;
+        int y0 = (int) Math.floor(at.y + 0.01);
+        for (int x = (int) Math.floor(cx - reach); x <= (int) Math.floor(cx + reach); x++) {
+            for (int z = (int) Math.floor(cz - reach); z <= (int) Math.floor(cz + reach); z++) {
+                for (int y = y0; y <= y0 + 1; y++) {
+                    int id = blocks.getBlock(x, y, z);
+                    BlockType type = id == 0 ? null : BlockType.getAssetMap().getAsset(id);
+                    if (type == null || !isBreakable(type.getId())) {
+                        continue;
+                    }
+                    var section = blocks.sectionAt(x, y, z);
+                    if (section != null && section.isValid()) {
+                        BlockHarvestUtils.naturallyRemoveBlockByPhysics(new Vector3i(x, y, z), type, blocks.getFiller(x, y, z), 0, section,
+                                commands, store.getExternalData().getWorld().getChunkStore().getStore());
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean isBreakable(String id) {
+        if (id == null) {
+            return false;
+        }
+        for (String prefix : breakable) {
+            if (id.startsWith(prefix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // ---- flight
 
-    private static void fly(State state, PlayerRef rider, MovementStates now, SectionReader blocks, Vector3d at, float dt) {
+    private void fly(State state, PlayerRef rider, Ref<EntityStore> riderRef, MovementStates now, SectionReader blocks, Vector3d at, float dt, Store<EntityStore> store) {
         if (state.rider != rider) { // the rider got off, or another got on
-            stopFlying(state);
+            stopFlying(state, store);
             state.rider = rider;
             state.flightWait = 0.5f;
         }
         state.flightWait -= dt;
-        if (rider == null || now == null || state.flightWait > 0f) {
+        if (rider == null || riderRef == null || now == null) {
             return;
         }
-        if (!now.flying && now.jumping) {
-            setFlying(rider, true);
-            state.flyingByUs = true;
-            state.flightWait = 1f; // time to climb away before it may land again
-        } else if (now.flying && !now.jumping && solid(blocks, at.x, at.y - LANDING_HEIGHT, at.z)) {
-            setFlying(rider, false);
-            state.flyingByUs = false;
+        boolean low = solid(blocks, at.x, at.y - LANDING_HEIGHT, at.z);
+        if (!state.airborne) {
+            // A jump, or leaving the ground upwards if the jump itself was not seen.
+            if (state.flightWait <= 0f && (now.jumping || (!now.onGround && state.climb > 2f))) {
+                state.airborne = true;
+                state.airborneBy = flightMode;
+                state.flightWait = 1f; // time to climb away before it may land again
+                state.push = 0f;
+                switch (state.airborneBy) {
+                    case STATE -> setFlying(rider, true);
+                    case FORCED -> {
+                        setFlyMode(rider, riderRef, FlyMode.Forced, store);
+                        setFlying(rider, true);
+                    }
+                    case LIFT -> push(rider, 8f);
+                }
+                rider.sendMessage(Message.raw("Ornithopter: taking off (flight " + state.airborneBy.name().toLowerCase() + ")"));
+            }
+            return;
+        }
+        if (state.airborneBy == FlightMode.LIFT) {
+            // Hold the height, or climb and sink with where the rider looks; the push also has to carry the vehicle's weight.
+            HeadRotation head = store.getComponent(riderRef, HeadRotation.getComponentType());
+            float look = head == null ? 0f : PhysicsMath.pitchY(head.getRotation().pitch());
+            float wanted = Math.abs(look) < 0.12f ? 0f : look * CLIMB_SPEED, error = wanted - state.climb;
+            state.push = Math.max(0f, Math.min(3f, state.push + error * 0.15f));
+            push(rider, Math.max(-3f, Math.min(4f, error * 0.6f + state.push)));
+        }
+        boolean down = state.airborneBy == FlightMode.LIFT ? now.onGround : low && !now.jumping;
+        if (state.flightWait <= 0f && down) {
+            stopFlying(state, store);
             state.flightWait = 0.5f;
+            rider.sendMessage(Message.raw("Ornithopter: landed"));
         }
     }
 
-    /** A rider we sent into the air must not keep flying on foot. */
-    private static void stopFlying(State state) {
-        if (state.flyingByUs && state.rider != null && state.rider.isValid()) {
-            setFlying(state.rider, false);
+    /** Ends a flight we started, also for a rider who got off in the air: they must not keep flying on foot. */
+    private static void stopFlying(State state, Store<EntityStore> store) {
+        PlayerRef rider = state.rider;
+        if (state.airborne && rider != null && rider.isValid() && state.airborneBy != FlightMode.LIFT) {
+            if (state.airborneBy == FlightMode.FORCED && rider.getReference() != null && store != null) {
+                setFlyMode(rider, rider.getReference(), FlyMode.Allowed, store);
+            }
+            setFlying(rider, false);
         }
-        state.flyingByUs = false;
+        state.airborne = false;
     }
 
     private static void setFlying(PlayerRef player, boolean flying) {
         player.getPacketHandler().writeNoCache(new SetMovementStates(new SavedMovementStates(flying)));
+    }
+
+    private static void setFlyMode(PlayerRef player, Ref<EntityStore> playerRef, FlyMode mode, Store<EntityStore> store) {
+        MovementManager movement = store.getComponent(playerRef, MovementManager.getComponentType());
+        if (movement != null && movement.getSettings() != null) {
+            movement.getSettings().fly = mode;
+            movement.update(player.getPacketHandler());
+        }
+    }
+
+    /** Adds upward speed, in blocks a second, to what the rider's client is moving. */
+    private static void push(PlayerRef player, float up) {
+        player.getPacketHandler().writeNoCache(new ChangeVelocity(0f, up, 0f, ChangeVelocityType.Add, null));
     }
 
     // ---- the lean to the ground
