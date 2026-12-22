@@ -1,0 +1,268 @@
+{
+  "Model": "NPC/Vehicles_of_Arrakis/Trike/Trike.blockymodel",
+  "Texture": "NPC/Vehicles_of_Arrakis/Trike/Body_Texture.png",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Trike/Fork.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Trike/Fork_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Trike/Guns.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Trike/Guns_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Trike/WheelFront.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Trike/WheelFront_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Trike/WheelRearLeft.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Trike/Wheels_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Trike/WheelRearRight.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Trike/Wheels_Texture.png"
+    }
+  ],
+  "EyeHeight": 1.02,
+  "HitBox": {
+    "Min": {
+      "X": -0.5,
+      "Y": 0,
+      "Z": -0.5
+    },
+    "Max": {
+      "X": 0.5,
+      "Y": 1.2,
+      "Z": 0.5
+    }
+  },
+  "MinScale": 2,
+  "MaxScale": 2,
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 1.02,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 1.02,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 1.02,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 1.02,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 2.55,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 3.82,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpSprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Drive.blockyanim",
+          "Speed": 3.82,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
+          "Speed": 1.27,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
+          "Speed": 1.27,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
+          "Speed": 1.27,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
+          "Speed": 1.27,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Reverse.blockyanim",
+          "Speed": 1.27,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Trike/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    }
+  }
+}

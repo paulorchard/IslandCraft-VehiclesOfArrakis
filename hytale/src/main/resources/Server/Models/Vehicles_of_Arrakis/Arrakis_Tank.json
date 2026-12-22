@@ -1,0 +1,252 @@
+{
+  "Model": "NPC/Vehicles_of_Arrakis/Tank/Tank.blockymodel",
+  "Texture": "NPC/Vehicles_of_Arrakis/Tank/Body_Texture.png",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Tank/Shell.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Tank/Shell_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Tank/TrackLeft.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Tank/Tracks_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Tank/TrackRight.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Tank/Tracks_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Tank/Turret.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Tank/Turret_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Tank/Guns.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Tank/Guns_Texture.png"
+    }
+  ],
+  "EyeHeight": 1.53,
+  "HitBox": {
+    "Min": {
+      "X": -0.85,
+      "Y": 0,
+      "Z": -0.85
+    },
+    "Max": {
+      "X": 0.85,
+      "Y": 1.8,
+      "Z": 0.85
+    }
+  },
+  "MinScale": 2,
+  "MaxScale": 2,
+  "Camera": {
+    "Yaw": {
+      "TargetNodes": [
+        "Belly"
+      ],
+      "AngleRange": {
+        "Min": -180,
+        "Max": 180
+      }
+    },
+    "Pitch": {
+      "TargetNodes": [
+        "Head"
+      ],
+      "AngleRange": {
+        "Min": -10,
+        "Max": 25
+      }
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Drive.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tank/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Arrakis_Ornithopter.name",
+    "Description": "server.items.Arrakis_Ornithopter.description"
+  },
+  "Quality": "Rare",
+  "PlayerAnimationsId": "Item",
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Model": "Items/Vehicles_of_Arrakis/Crate.blockymodel",
+  "Texture": "Items/Vehicles_of_Arrakis/Crate_Texture.png",
+  "Icon": "Icons/Items/Vehicles_of_Arrakis/Arrakis_Ornithopter.png",
+  "MaxStack": 1,
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "SpawnNPC",
+          "EntityId": "Arrakis_Ornithopter",
+          "SpawnOffset": {
+            "X": 0,
+            "Y": 0.5,
+            "Z": 0
+          },
+          "Next": {
+            "Type": "ModifyInventory",
+            "RequiredGameMode": "Adventure",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "SpawnNPC",
+          "EntityId": "Arrakis_Ornithopter",
+          "SpawnOffset": {
+            "X": 0,
+            "Y": 0.5,
+            "Z": 0
+          },
+          "Next": {
+            "Type": "ModifyInventory",
+            "RequiredGameMode": "Adventure",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    }
+  }
+}

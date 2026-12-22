@@ -1,0 +1,12 @@
+{
+  "Group": "Tools",
+  "Name": "VehiclesProbe",
+  "Version": "0.1.0",
+  "Description": "Test harness, not part of the mod: spawns every vehicle on a headless server and checks it.",
+  "ServerVersion": "*",
+  "Main": "VehiclesProbe",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": false
+}

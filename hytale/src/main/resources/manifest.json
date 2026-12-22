@@ -1,0 +1,20 @@
+{
+  "Group": "IslandCraft",
+  "Name": "IslandCraft - Vehicles of Arrakis",
+  "Version": "${version}",
+  "Description": "Rideable vehicles for Arrakis: a trike, a quadcar, a tank and an ornithopter.",
+  "Authors": [
+    {
+      "Name": "paulo"
+    }
+  ],
+  "ServerVersion": "*",
+  "Main": "com.paulorchard.islandcraft.vehiclesofarrakis.VehiclesOfArrakisPlugin",
+  "Dependencies": {
+    "Hytale:Mounts": "*",
+    "Hytale:NPC": "*"
+  },
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}

@@ -1,0 +1,268 @@
+{
+  "Model": "NPC/Vehicles_of_Arrakis/Quadcar/Quadcar.blockymodel",
+  "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Body_Texture.png",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Quadcar/Guns.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Guns_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Quadcar/WheelFrontLeft.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Wheels_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Quadcar/WheelFrontRight.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Wheels_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Quadcar/WheelRearLeft.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Wheels_Texture.png"
+    },
+    {
+      "Model": "NPC/Vehicles_of_Arrakis/Quadcar/WheelRearRight.blockymodel",
+      "Texture": "NPC/Vehicles_of_Arrakis/Quadcar/Wheels_Texture.png"
+    }
+  ],
+  "EyeHeight": 1.19,
+  "HitBox": {
+    "Min": {
+      "X": -0.65,
+      "Y": 0,
+      "Z": -0.65
+    },
+    "Max": {
+      "X": 0.65,
+      "Y": 1.4,
+      "Z": 0.65
+    }
+  },
+  "MinScale": 2,
+  "MaxScale": 2,
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 0.76,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 0.76,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 0.76,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 0.76,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 1.91,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 2.67,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "JumpSprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Drive.blockyanim",
+          "Speed": 2.67,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Reverse.blockyanim",
+          "Speed": 0.95,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Reverse.blockyanim",
+          "Speed": 0.95,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Reverse.blockyanim",
+          "Speed": 0.95,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Reverse.blockyanim",
+          "Speed": 0.95,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Reverse.blockyanim",
+          "Speed": 0.95,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Quadcar/Idle.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.2
+        }
+      ]
+    }
+  }
+}

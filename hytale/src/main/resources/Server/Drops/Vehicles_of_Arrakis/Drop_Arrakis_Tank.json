@@ -1,0 +1,10 @@
+{
+  "Container": {
+    "Type": "Single",
+    "Item": {
+      "ItemId": "Arrakis_Tank",
+      "QuantityMin": 1,
+      "QuantityMax": 1
+    }
+  }
+}
