@@ -2,6 +2,14 @@
 
 Newest first. One section per edition and version; each deployed version has a git tag (`hytale-vX.Y.Z`, `mc-vX.Y.Z`). Decision ids refer to `DECISIONS.md`.
 
+## Hytale 0.4.0 (2026-12-22)
+
+- None of the three ways to fly in 0.3.0 worked in game. A fourth, `/vehiclefly gravity`, is the default: jump to take off, look up to climb, ahead to hover, down to sink (D-010).
+- While an ornithopter is ridden the server logs what the client reports, twice a second, so the next test shows what happens.
+- Checked headless: all four load, spawn and stand.
+
+Not yet checked in game: flight, block breaking (D-008), the sprint change (D-009).
+
 ## Hytale 0.3.0 (2026-12-22)
 
 - Flight did not work in 0.2.0 (a small hop only). There are now three ways to keep the ornithopter up, chosen with `/vehiclefly state|forced|lift`; the default is `forced`. A message shows on take-off and landing (D-010).

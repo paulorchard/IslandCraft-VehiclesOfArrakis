@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.paulorchard.islandcraft"
-version = "0.3.0"
+version = "0.4.0"
 
 // Compile against the server jar the installed game runs, so the build always matches
 // the game on this machine (Hytale changes internals between releases).

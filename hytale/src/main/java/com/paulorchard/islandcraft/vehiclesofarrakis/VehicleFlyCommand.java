@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
 
 import java.util.Locale;
 
-/** {@code /vehiclefly <state|forced|lift>}: chooses how flying vehicles stay in the air. For testing; it is not saved. */
+/** {@code /vehiclefly <gravity|state|forced|lift>}: chooses how flying vehicles stay in the air. For testing; it is not saved. */
 final class VehicleFlyCommand extends CommandBase {
 
     private static final String TEXT = "server.commands.vehiclefly.";

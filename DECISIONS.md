@@ -6,7 +6,7 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 
 | # | Decision | Minecraft | Hytale |
 |---|---|---|---|
-| D-010 | Three ways to keep the ornithopter in the air, to try in game | todo | done, not yet checked in game |
+| D-010 | Ways to keep the ornithopter in the air, to try in game | todo | the first three did not fly in game; a fourth is in 0.4.0, not yet checked |
 | D-009 | Vehicles have no sprint; they drive at what was their sprint speed | todo | done, not yet checked in game |
 | D-008 | A driving vehicle breaks the small plants and rubble it runs into | todo | done, not yet checked in game |
 | D-007 | The ornithopter takes off when the rider jumps, and lands by itself at the ground | todo | 0.2.0 did not fly in game; see D-010 |
@@ -22,7 +22,8 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 - **Decision:** a jump still takes the ornithopter off (D-007). How it then stays up is not settled: the edition offers three ways and the owner tries them in game. The one that works stays and the others are removed. A short message tells the rider when it takes off and lands, while this is being tried.
 - **Why:** the owner, on 0.2.0: "flying is not working at all sadly, the jump gives it a little hop and that is all."
 - **Minecraft:** not needed; the ridden entity is moved by the mod's own code. Status: todo (nothing to do until the Hytale way is chosen).
-- **Hytale:** `/vehiclefly state|forced|lift`, applied at the next take-off. `state` tells the rider's client it is flying (the 0.2.0 way). `forced` (the default) also sets the rider's fly mode to forced. `lift` does not use the game's flying: the server pushes the rider's client up or down to follow where the rider looks, level when looking ahead. Status: done in 0.3.0, not checked in game.
+- **Hytale:** `/vehiclefly state|forced|lift`, applied at the next take-off. `state` tells the rider's client it is flying (the 0.2.0 way). `forced` (the default) also sets the rider's fly mode to forced. `lift` does not use the game's flying: the server pushes the rider's client up or down to follow where the rider looks, level when looking ahead. Status: done in 0.3.0; none of the three flew in game ("none fly"), so the rider's client appears to ignore flying and pushes while it rides.
+- **Hytale, 0.4.0:** a fourth way, `gravity`, now the default. It changes only the rider's movement settings, which the client does obey for a mount (the speeds work): gravity is turned upside down to climb, and the drag raised to hover or to sink slowly. A jump takes off and climbs for a second; after that looking up climbs, looking ahead hovers, looking down sinks, and it lands when it touches the ground while not climbing. In the air it moves at 24 blocks a second. The server logs what the client reports twice a second while an ornithopter is ridden, to settle this. Status: not checked in game.
 - **From:** owner, 2026-12-22.
 
 ## D-009: No sprint (2026-12-22)

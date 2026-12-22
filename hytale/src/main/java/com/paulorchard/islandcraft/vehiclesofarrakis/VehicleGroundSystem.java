@@ -8,9 +8,11 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.protocol.AnimationSlot;
+import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.protocol.ChangeVelocityType;
 import com.hypixel.hytale.protocol.FlyMode;
+import com.hypixel.hytale.protocol.MovementSettings;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.protocol.SavedMovementStates;
 import com.hypixel.hytale.protocol.packets.entities.ChangeVelocity;
@@ -78,13 +80,24 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
         /** As STATE, and the rider's movement settings say that flying is forced rather than allowed. */
         FORCED,
         /** The game's flying is not used: the server pushes the vehicle up or down to follow where the rider looks. */
-        LIFT
+        LIFT,
+        /**
+         * Neither flying nor pushes: only the rider's movement settings change, which the client is known to obey for a
+         * mount. Gravity is turned upside down to climb, and the drag raised to hover or sink slowly, by where the rider looks.
+         */
+        GRAVITY
     }
+
+    private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
+    /** In {@link FlightMode#GRAVITY}: the speed over the ground while in the air, blocks a second. */
+    private static final float AIR_SPEED = 24f;
+    /** In {@link FlightMode#GRAVITY}: how much more drag than the rider's own, hovering and climbing or sinking. */
+    private static final float HOVER_DRAG = 200f, MOVE_DRAG = 6f;
 
     private final Map<String, VehicleSpec> specs;
     private final List<String> breakable;
     private final Map<Ref<EntityStore>, State> states = new ConcurrentHashMap<>();
-    private volatile FlightMode flightMode = FlightMode.FORCED;
+    private volatile FlightMode flightMode = FlightMode.GRAVITY;
     private float sinceSweep;
 
     /**
@@ -110,6 +123,8 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
         float flightWait, climb, push;
         double lastX = Double.NaN, lastY, lastZ;
         float stamina = Float.NaN;
+        int phase; // GRAVITY: 1 climbing, 0 hovering, -1 sinking
+        float sinceLog;
     }
 
     @Override
@@ -241,9 +256,33 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
             return;
         }
         boolean low = solid(blocks, at.x, at.y - LANDING_HEIGHT, at.z);
+        MovementStatesComponent riderMoving = store.getComponent(riderRef, MovementStatesComponent.getComponentType());
+        MovementStates riderNow = riderMoving == null ? null : riderMoving.getMovementStates();
+        HeadRotation riderHead = store.getComponent(riderRef, HeadRotation.getComponentType());
+        float riderLook = riderHead == null ? 0f : PhysicsMath.pitchY(riderHead.getRotation().pitch());
+        state.sinceLog += dt;
+        if (state.sinceLog >= 0.5f) { // while flight is being worked out: what the client really reports
+            state.sinceLog = 0f;
+            LOGGER.atInfo().log("flight %s airborne=%s phase=%d y=%.2f climb=%.2f look=%.2f low=%s | vehicle %s | rider %s",
+                    flightMode, state.airborne, state.phase, at.y, state.climb, riderLook, low, flags(now), flags(riderNow));
+        }
+        if (state.airborne && state.airborneBy == FlightMode.GRAVITY) {
+            int phase = state.flightWait > 0f || riderLook > 0.12f ? 1 : riderLook < -0.12f ? -1 : 0;
+            if (phase != state.phase) {
+                gravity(rider, riderRef, phase, store);
+                state.phase = phase;
+            }
+            if (state.flightWait <= 0f && phase != 1 && now.onGround) {
+                stopFlying(state, store);
+                state.flightWait = 0.5f;
+                rider.sendMessage(Message.raw("Ornithopter: landed"));
+            }
+            return;
+        }
+        boolean jump = now.jumping || (riderNow != null && riderNow.jumping);
         if (!state.airborne) {
             // A jump, or leaving the ground upwards if the jump itself was not seen.
-            if (state.flightWait <= 0f && (now.jumping || (!now.onGround && state.climb > 2f))) {
+            if (state.flightWait <= 0f && (jump || (!now.onGround && state.climb > 2f))) {
                 state.airborne = true;
                 state.airborneBy = flightMode;
                 state.flightWait = 1f; // time to climb away before it may land again
@@ -255,7 +294,12 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
                         setFlying(rider, true);
                     }
                     case LIFT -> push(rider, 8f);
+                    case GRAVITY -> {
+                        state.phase = 1;
+                        gravity(rider, riderRef, 1, store);
+                    }
                 }
+                LOGGER.atInfo().log("flight take-off by %s at y=%.2f", state.airborneBy, at.y);
                 rider.sendMessage(Message.raw("Ornithopter: taking off (flight " + state.airborneBy.name().toLowerCase() + ")"));
             }
             return;
@@ -279,7 +323,16 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
     /** Ends a flight we started, also for a rider who got off in the air: they must not keep flying on foot. */
     private static void stopFlying(State state, Store<EntityStore> store) {
         PlayerRef rider = state.rider;
-        if (state.airborne && rider != null && rider.isValid() && state.airborneBy != FlightMode.LIFT) {
+        if (state.airborne && rider != null && rider.isValid() && state.airborneBy == FlightMode.GRAVITY) {
+            Ref<EntityStore> riderRef = rider.getReference();
+            Store<EntityStore> in = store != null ? store : riderRef == null ? null : riderRef.getStore();
+            MovementManager movement = in == null || riderRef == null ? null : in.getComponent(riderRef, MovementManager.getComponentType());
+            if (movement != null) {
+                movement.applyDefaultSettings();
+                movement.update(rider.getPacketHandler());
+            }
+            LOGGER.atInfo().log("flight ended");
+        } else if (state.airborne && rider != null && rider.isValid() && state.airborneBy != FlightMode.LIFT) {
             if (state.airborneBy == FlightMode.FORCED && rider.getReference() != null && store != null) {
                 setFlyMode(rider, rider.getReference(), FlyMode.Allowed, store);
             }
@@ -298,6 +351,26 @@ final class VehicleGroundSystem extends EntityTickingSystem<EntityStore> {
             movement.getSettings().fly = mode;
             movement.update(player.getPacketHandler());
         }
+    }
+
+    /** Sets the rider's movement settings for climbing (1), hovering (0) or sinking (-1), from the settings they ride with. */
+    private static void gravity(PlayerRef player, Ref<EntityStore> playerRef, int phase, Store<EntityStore> store) {
+        MovementManager movement = store.getComponent(playerRef, MovementManager.getComponentType());
+        MovementSettings base = movement == null ? null : movement.getDefaultSettings(), now = movement == null ? null : movement.getSettings();
+        if (base == null || now == null) {
+            return;
+        }
+        now.invertedGravity = phase > 0 != base.invertedGravity;
+        now.dragCoefficient = base.dragCoefficient * (phase == 0 ? HOVER_DRAG : MOVE_DRAG);
+        now.baseSpeed = AIR_SPEED;
+        movement.update(player.getPacketHandler());
+        LOGGER.atInfo().log("flight phase %d: invertedGravity=%s drag=%.4f (rider's own %.4f) mass=%.2f speed=%.1f",
+                phase, now.invertedGravity, now.dragCoefficient, base.dragCoefficient, now.mass, now.baseSpeed);
+    }
+
+    private static String flags(MovementStates m) {
+        return m == null ? "none" : (m.jumping ? "jumping " : "") + (m.onGround ? "onGround " : "") + (m.falling ? "falling " : "")
+                + (m.flying ? "flying " : "") + (m.gliding ? "gliding " : "") + (m.mounting ? "mounting " : "") + (m.idle ? "idle" : "moving");
     }
 
     /** Adds upward speed, in blocks a second, to what the rider's client is moving. */
