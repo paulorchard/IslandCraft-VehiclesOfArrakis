@@ -6,10 +6,39 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 
 | # | Decision | Minecraft | Hytale |
 |---|---|---|---|
+| D-007 | The ornithopter takes off when the rider jumps, and lands by itself at the ground | todo | done, not yet checked in game |
+| D-006 | The tank's tracks run round with the distance driven | todo | done, not yet checked in game |
+| D-005 | A vehicle leans to the ground under its wheels instead of standing upright on one block | todo | done, not yet checked in game |
 | D-004 | The camera is held in third person while riding any vehicle, and given back afterwards | todo | done, not yet checked in game |
 | D-003 | Four first vehicles: trike, quadcar, tank and a flying ornithopter, with first speeds, health and sizes | todo | done, not yet checked in game |
 | D-002 | A vehicle is an item that places it; using it gets the player in, the way the game's own mounts work | todo | done, not yet checked in game |
 | D-001 | Start both editions fresh | todo | todo |
+
+## D-007: Jump to take off (2026-12-22)
+
+- **Decision:** on the ornithopter, jumping starts flight. Once flying it is steered with the game's own flying controls. It stops flying by itself when it is back within about half a block of solid ground and the rider is not climbing. A rider who gets off, or whose ornithopter is destroyed, stops flying.
+- **Why:** the owner: "it flaps with jump but doesn't leave the ground". Allowing flight was not enough, since nothing in Adventure mode switches it on.
+- **Minecraft:** the jump key starts flight for the ridden entity; landing the same way. Status: todo.
+- **Hytale:** the server watches the ridden vehicle's movement states and sends the rider the game's "flying" state. Status: done in 0.2.0, not checked in game. Not known yet: which key brings it down while riding.
+- **From:** owner, 2026-12-22.
+
+## D-006: Tank tracks move (2026-12-22)
+
+- **Decision:** the pads of both tracks travel round their loop at the speed the tank drives, backwards when it reverses. Both tracks run at the same speed, also in a turn. The drums and rollers do not turn yet.
+- **Why:** the owner: "can the treads on the tank move with the movement?"
+- **Minecraft:** the same, as an animated entity model. Status: todo.
+- **Hytale:** the pads are nodes of the base model, each moving one pad's distance along the loop and starting again; the tank's body became an attachment to make room for them. Status: done in 0.2.0, not checked in game.
+- **From:** owner, 2026-12-22.
+
+## D-005: Vehicles lean to the ground (2026-12-22)
+
+- **Decision:** a vehicle on the ground takes the slope of the ground under its wheels: nose up or down, leaning to a side, and raised or lowered so that it rests on them. It applies parked and ridden, and the rider leans with it. In the air it is level.
+  - The lean is at most 30 degrees each way and follows the ground within about a quarter of a second.
+  - Where each vehicle's wheels touch the ground is in the table in `DESIGN.md`.
+- **Why:** the owner: the vehicles "pop to the height of the block"; they should "seem like independent wheels that rotate the vehicle based on the block height difference".
+- **Minecraft:** the entity renderer leans the model by the ground heights at the wheels. Status: todo.
+- **Hytale:** the game moves the vehicle as one upright box, so only the model leans: the server reads the ground at four points and plays one of a set of pose animations for pitch, roll and height. Status: done in 0.2.0, not checked in game.
+- **From:** owner, 2026-12-22.
 
 ## D-004: Third person while riding (2026-12-22)
 

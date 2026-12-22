@@ -26,7 +26,8 @@ Links are optional: the mod must still work on its own.
 ## How it plays
 
 - A vehicle is an item. Placing it puts the vehicle on the ground; using the vehicle gets the player in (D-002).
-- Ground vehicles drive where the rider looks and can hop over obstacles. The ornithopter also flies (D-003).
+- Ground vehicles drive where the rider looks and can hop over obstacles. The ornithopter also flies: jumping takes it off, and it lands by itself when it comes down to the ground (D-003, D-007).
+- A vehicle on the ground leans to the slope under its wheels (D-005). The tank's tracks run round as it drives (D-006).
 - While riding any vehicle the player sees it from behind, in third person, and cannot switch to first person. Getting off gives the old view back (D-004).
 - A vehicle that is destroyed drops its item.
 
@@ -44,6 +45,15 @@ First values, to be tuned in play (D-003, D-004):
 | Ornithopter | 7 on the ground, 24 flying | x1.3 | 120 | 2.6 x 3 | 13 |
 
 The game's own boats and minecarts: camera 6 blocks behind the rider.
+
+Where the wheels touch the ground, from the vehicle's middle, for the lean (D-005):
+
+| Vehicle | Front (blocks) | Rear (blocks) | To each side (blocks) |
+|---|---|---|---|
+| Trike | 3.3 | 2.05 | 1.9 |
+| Quadcar | 2 | 2 | 2.25 |
+| Tank | 3.2 | 3.2 | 2.25 |
+| Ornithopter | 2.5 | 2.5 | 1.5 |
 
 ## Done for 1.0
 

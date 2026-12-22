@@ -263,6 +263,321 @@
           "BlendingDuration": 0.2
         }
       ]
+    },
+    "TiltPitch0": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch0.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll0": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll0.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch1": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch1.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll1": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll1.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch2": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch2.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll2": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll2.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch3": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch3.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll3": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll3.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch4": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch4.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll4": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll4.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch5": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch5.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll5": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll5.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch6": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch6.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll6": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll6.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch7": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch7.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll7": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll7.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch8": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch8.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll8": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll8.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch9": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch9.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll9": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll9.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch10": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch10.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll10": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll10.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch11": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch11.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll11": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll11.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltPitch12": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltPitch12.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltRoll12": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltRoll12.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift0": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift0.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift1": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift1.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift2": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift2.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift3": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift3.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift4": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift4.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift5": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift5.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift6": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift6.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift7": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift7.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "TiltLift8": {
+      "Animations": [
+        {
+          "Animation": "NPC/Vehicles_of_Arrakis/Tilt/TiltLift8.blockyanim",
+          "Speed": 1,
+          "BlendingDuration": 0.25
+        }
+      ]
     }
   }
 }

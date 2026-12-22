@@ -39,6 +39,27 @@ public class VehiclesProbe extends JavaPlugin {
         if (chunk != null && chunk.isValid()) chunks.getStore().tryRemoveComponent(chunk, asleep);
         return null;
     }
+    /** Stands a player beside the vehicle and checks that it offers itself to be used, as it must before a client can mount it. */
+    static String offered(World w, Ref<EntityStore> vehicle, Vector3d p, String id, com.hypixel.hytale.protocol.GameMode mode) throws Exception {
+        Ref<EntityStore> player = on(w, () -> {
+            var h = EntityStore.REGISTRY.newHolder();
+            var body = new com.hypixel.hytale.server.core.entity.entities.Player();
+            var f = com.hypixel.hytale.server.core.entity.entities.Player.class.getDeclaredField("gameMode"); f.setAccessible(true); f.set(body, mode);
+            h.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(p.x + 4, p.y + 1, p.z), new Rotation3f()));
+            var r = w.getEntityStore().getStore().addEntity(h, com.hypixel.hytale.component.AddReason.SPAWN);
+            // Added afterwards, so the systems that greet a joining player, and need a connection, leave it alone.
+            w.getEntityStore().getStore().putComponent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType(), body);
+            return r;
+        });
+        for (int i = 0; i < 20; i++) { Thread.sleep(50); on(w, () -> wake(w, p)); }
+        return on(w, () -> {
+            Store<EntityStore> s = w.getEntityStore().getStore();
+            if (!vehicle.isValid() || !player.isValid()) return line(false, id + " or the stand-in player vanished (" + mode + ")");
+            boolean use = com.hypixel.hytale.server.npc.role.support.StateSupport.get(vehicle, s).willInteractWith(player);
+            s.removeEntity(player, com.hypixel.hytale.component.RemoveReason.REMOVE);
+            return line(use, id + " can be used by a player in " + mode);
+        });
+    }
     private void run() {
         StringBuilder out = new StringBuilder();
         try {
@@ -63,6 +84,8 @@ public class VehiclesProbe extends JavaPlugin {
                 if (!valid) continue;
                 Ref<EntityStore> ref = on(w, () -> { wake(w, p); return NPCPlugin.get().spawnEntity(w.getEntityStore().getStore(), role, new Vector3d(p.x, p.y + 0.5, p.z), new Rotation3f(), null, null).first(); });
                 for (int i = 0; i < 40; i++) { Thread.sleep(50); on(w, () -> wake(w, p)); }
+                // Off unless -Dprobe.player=true: the stand-in player cannot be saved, which stops the world thread (seen 2026-12-22).
+                if (Boolean.getBoolean("probe.player")) for (var mode : new com.hypixel.hytale.protocol.GameMode[] {com.hypixel.hytale.protocol.GameMode.Adventure, com.hypixel.hytale.protocol.GameMode.Creative}) out.append(offered(w, ref, p, id, mode));
                 out.append(on(w, () -> {
                     if (!ref.isValid()) return line(false, id + " vanished after spawning");
                     Store<EntityStore> s = w.getEntityStore().getStore();
