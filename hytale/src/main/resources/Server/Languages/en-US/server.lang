@@ -13,7 +13,3 @@ npcRoles.Arrakis_Ornithopter.name = Ornithopter
 commands.vehiclecamera.desc = Sets how far the camera stays behind a vehicle, for testing. 0 uses the plain third-person view, -1 each vehicle's own distance.
 commands.vehiclecamera.distance = Distance in blocks
 commands.vehiclecamera.set = Vehicle camera distance: {distance}. It applies at once if you are riding.
-commands.vehiclefly.desc = Chooses how flying vehicles stay in the air, for testing: gravity, state, forced or lift.
-commands.vehiclefly.mode = gravity, state, forced or lift
-commands.vehiclefly.set = Vehicle flight: {mode}. It applies at the next take-off.
-commands.vehiclefly.unknown = Use gravity, state, forced or lift.

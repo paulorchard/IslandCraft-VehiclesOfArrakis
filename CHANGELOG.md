@@ -2,6 +2,11 @@
 
 Newest first. One section per edition and version; each deployed version has a git tag (`hytale-vX.Y.Z`, `mc-vX.Y.Z`). Decision ids refer to `DECISIONS.md`.
 
+## Hytale 0.4.1 (2026-12-22)
+
+- Flight by gravity and drag was checked in game by the owner on 0.4.0 and is kept (D-010). The three ways that did not fly, `/vehiclefly`, the take-off and landing chat messages and the flight logging are removed.
+- Checked headless: all four load, spawn and stand. The cleaned-up flight code itself is not yet checked in game.
+
 ## Hytale 0.4.0 (2026-12-22)
 
 - None of the three ways to fly in 0.3.0 worked in game. A fourth, `/vehiclefly gravity`, is the default: jump to take off, look up to climb, ahead to hover, down to sink (D-010).

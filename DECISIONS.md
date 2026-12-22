@@ -6,7 +6,7 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 
 | # | Decision | Minecraft | Hytale |
 |---|---|---|---|
-| D-010 | Ways to keep the ornithopter in the air, to try in game | todo | the first three did not fly in game; a fourth is in 0.4.0, not yet checked |
+| D-010 | The ornithopter flies by where the rider looks: up climbs, ahead hovers, down sinks | todo | done, flight checked in game by the owner |
 | D-009 | Vehicles have no sprint; they drive at what was their sprint speed | todo | done, not yet checked in game |
 | D-008 | A driving vehicle breaks the small plants and rubble it runs into | todo | done, not yet checked in game |
 | D-007 | The ornithopter takes off when the rider jumps, and lands by itself at the ground | todo | 0.2.0 did not fly in game; see D-010 |
@@ -23,7 +23,9 @@ Status words: `todo`, `doing`, `done`, `n/a` (give the reason), `differs` (built
 - **Why:** the owner, on 0.2.0: "flying is not working at all sadly, the jump gives it a little hop and that is all."
 - **Minecraft:** not needed; the ridden entity is moved by the mod's own code. Status: todo (nothing to do until the Hytale way is chosen).
 - **Hytale:** `/vehiclefly state|forced|lift`, applied at the next take-off. `state` tells the rider's client it is flying (the 0.2.0 way). `forced` (the default) also sets the rider's fly mode to forced. `lift` does not use the game's flying: the server pushes the rider's client up or down to follow where the rider looks, level when looking ahead. Status: done in 0.3.0; none of the three flew in game ("none fly"), so the rider's client appears to ignore flying and pushes while it rides.
-- **Hytale, 0.4.0:** a fourth way, `gravity`, now the default. It changes only the rider's movement settings, which the client does obey for a mount (the speeds work): gravity is turned upside down to climb, and the drag raised to hover or to sink slowly. A jump takes off and climbs for a second; after that looking up climbs, looking ahead hovers, looking down sinks, and it lands when it touches the ground while not climbing. In the air it moves at 24 blocks a second. The server logs what the client reports twice a second while an ornithopter is ridden, to settle this. Status: not checked in game.
+- **Hytale, 0.4.0:** a fourth way, `gravity`, now the default. It changes only the rider's movement settings, which the client does obey for a mount (the speeds work): gravity is turned upside down to climb, and the drag raised to hover or to sink slowly. A jump takes off and climbs for a second; after that looking up climbs, looking ahead hovers, looking down sinks, and it lands when it touches the ground while not climbing. In the air it moves at 24 blocks a second. The server logs what the client reports twice a second while an ornithopter is ridden, to settle this. Status: checked in game by the owner on 0.4.0 ("tested and working great"). The log showed it climbs and sinks at 9.8 blocks a second and sinks at 1.7 while hovering.
+- **Hytale, 0.4.1:** the three ways that did not fly, `/vehiclefly`, the take-off and landing messages and the logging are removed. Status: done, checked headless.
+- **Minecraft, from this:** up climbs, ahead hovers, down sinks, by where the rider looks; a jump takes off. Status: todo.
 - **From:** owner, 2026-12-22.
 
 ## D-009: No sprint (2026-12-22)

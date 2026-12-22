@@ -39,7 +39,6 @@ public class VehiclesOfArrakisPlugin extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(camera);
         VehicleGroundSystem ground = new VehicleGroundSystem(VEHICLES, BREAKABLE);
         getEntityStoreRegistry().registerSystem(ground);
-        getCommandRegistry().registerCommand(new VehicleFlyCommand(ground));
         getEventRegistry().register(PlayerDisconnectEvent.class, event -> camera.forget(event.getPlayerRef()));
         getCommandRegistry().registerCommand(new VehicleCameraCommand(camera));
     }
