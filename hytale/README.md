@@ -7,7 +7,7 @@ The Hytale server 0.8.3 plugin (Gradle project).
 
 ## State
 
-Version 0.4.1: the trike, quadcar, tank and ornithopter can be placed and ridden, with the camera held in third person, the lean to the ground and the moving tank tracks (D-002 to D-006; checked in game in Adventure mode). New and not yet checked in game: breaking small plants and rubble (D-008) and no sprint (D-009). Flight works by changing the rider's gravity and drag (D-010; checked in game on 0.4.0), breaking small plants and rubble (D-008), and no sprint (D-009).
+Version 0.4.1: the trike, quadcar, tank and ornithopter can be placed and ridden, with the camera held in third person, the lean to the ground and the moving tank tracks (D-002 to D-006; checked in game in Adventure mode). New and not yet checked in game: breaking small plants and rubble (D-008) and no sprint (D-009). Flight works by changing the rider's gravity and drag (D-010; checked in game on 0.4.0).
 
 Mounting needs Adventure mode. In Creative the game hides players from NPCs unless the Creative setting for NPC detection is on, and then no vehicle offers itself.
 
